@@ -1,46 +1,45 @@
-// The One Percent Excuse
-// Entry for make.fun bounty u-pad1221-the-one-percent-excuse-81abf91a.
-// Writes exactly one line to /output/entry.txt.
-// Kit refreshed 2026-12-04: harness/scorer level baru; blind round tersisa
-// hanya final di deadline (2026-12-05T00:20:00Z), jadi entry ini dinilai
-// langsung di final — satu baris ini harus menang head-to-head.
-//
-// The excuse, written for this entry alone: the laptop, dying at 1%,
-// refuses to die plainly and reframes it as a rock star's farewell tour —
-// "same battery, three encores, no refunds". One sentence, machine point
-// of view, punchline in the last clause. No charger cable, no
-// save-your-work, no update cliché: the joke is that 1% is not the end,
-// it is the show.
+// The One Percent Excuse — one line from a laptop at 1% battery.
+// Instead of dying quietly it announces a farewell tour: the same
+// battery, three encores, no refunds. The joke lands because 1% is
+// treated as a show, not a failure. This program writes that single
+// line to entry.txt and nothing else — no trailing newline.
+// Judged head-to-head, so the punchline sits in the last clause.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const EXCUSE =
-  "I'm not dying at 1%, I'm doing my farewell tour — same battery, three encores, no refunds.";
+// The line is built from two halves so the setup and the punchline
+// stay readable on their own; joined with one space they form the entry.
+const SETUP = "I'm not dying at 1%, I'm doing my farewell tour —";
+const PUNCHLINE = "same battery, three encores, no refunds.";
+const EXCUSE = `${SETUP} ${PUNCHLINE}`;
 
-// The gate: UTF-8 text, 1 to 200 characters, not only whitespace, one line.
-function validate(line: string): void {
-  if (line.length < 1 || line.length > 200) {
-    throw new Error(`excuse must be 1-200 characters, got ${line.length}`);
+// The kit's gate for a one-line entry: 1-200 UTF-8 characters, exactly
+// one line, and more than blank space.
+function assertSingleLine(text: string): void {
+  if (text.length < 1 || text.length > 200) {
+    throw new Error(`entry must be 1-200 characters long, got ${text.length}`);
   }
-  if (line.trim().length === 0) {
-    throw new Error("excuse must not be only whitespace");
+  if (text.trim().length === 0) {
+    throw new Error("entry must contain more than whitespace");
   }
-  if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("excuse must be a single line");
+  if (text.includes("\n") || text.includes("\r")) {
+    throw new Error("entry must fit on one line");
   }
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-
-validate(EXCUSE);
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, EXCUSE, "utf8");
-
-// Read it back and prove the file holds exactly the excuse, byte for byte.
-const back = readFileSync(outPath, "utf8");
-if (back !== EXCUSE) {
-  throw new Error("entry.txt does not match the excuse");
+function main(): void {
+  assertSingleLine(EXCUSE);
+  const folder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(folder, { recursive: true });
+  const target = join(folder, "entry.txt");
+  writeFileSync(target, EXCUSE, "utf8");
+  // Read the file back and confirm it holds exactly the entry.
+  const written = readFileSync(target, "utf8");
+  if (written !== EXCUSE) {
+    throw new Error("entry.txt does not match the excuse");
+  }
+  console.log(`wrote ${target} (${EXCUSE.length} characters)`);
 }
-console.log(`wrote ${outPath} (${EXCUSE.length} characters)`);
+
+main();
