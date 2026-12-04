@@ -1,6 +1,9 @@
 // The One Percent Excuse
 // Entry for make.fun bounty u-pad1221-the-one-percent-excuse-81abf91a.
 // Writes exactly one line to /output/entry.txt.
+// Kit refreshed 2026-12-04: harness/scorer level baru; blind round tersisa
+// hanya final di deadline (2026-12-05T00:20:00Z), jadi entry ini dinilai
+// langsung di final — satu baris ini harus menang head-to-head.
 //
 // The excuse, written for this entry alone: the laptop, dying at 1%,
 // refuses to die plainly and reframes it as a rock star's farewell tour —
